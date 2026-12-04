@@ -1,0 +1,25 @@
+{% extends "MainApp/base.html" %}
+
+{% block page_header %}
+  <h1>My Books</h1>
+{% endblock page_header %}
+
+{% block content %}
+  <ul class="list-group mb-3">
+    {% for book in books %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+          <a href="{% url 'MainApp:book' book.id %}">{{ book }}</a>
+          {% if book.author %}<small class="text-muted">by {{ book.author }}</small>{% endif %}
+        </span>
+        <span class="badge badge-{% if book.status == 'finished' %}success{% elif book.status == 'reading' %}primary{% else %}secondary{% endif %}">
+          {{ book.get_status_display }}
+        </span>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No books have been added yet.</li>
+    {% endfor %}
+  </ul>
+
+  <a class="btn btn-primary" href="{% url 'MainApp:new_book' %}">Add a new book</a>
+{% endblock content %}

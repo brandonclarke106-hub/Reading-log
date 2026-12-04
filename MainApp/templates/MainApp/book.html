@@ -1,0 +1,28 @@
+{% extends "MainApp/base.html" %}
+
+{% block page_header %}
+  <h1>{{ book }}</h1>
+  <p class="text-muted mb-1">
+    {% if book.author %}by {{ book.author }} &middot; {% endif %}{{ book.get_status_display }}
+    &middot; <a href="{% url 'MainApp:edit_book' book.id %}">edit book</a>
+  </p>
+{% endblock page_header %}
+
+{% block content %}
+  <p><a class="btn btn-primary" href="{% url 'MainApp:new_note' book.id %}">Add new note</a></p>
+
+  {% for note in notes %}
+    <div class="card mb-3">
+      <h5 class="card-header">
+        {{ note.date_added|date:'M d, Y H:i' }}
+        <small><a href="{% url 'MainApp:edit_note' note.id %}">edit note</a></small>
+      </h5>
+      <div class="card-body">
+        {# linebreaks keeps the paragraphs of long notes #}
+        {{ note.text|linebreaks }}
+      </div>
+    </div>
+  {% empty %}
+    <p>There are no notes for this book yet.</p>
+  {% endfor %}
+{% endblock content %}

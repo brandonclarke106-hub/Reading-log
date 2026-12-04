@@ -1,0 +1,18 @@
+{% extends "MainApp/base.html" %}
+{% load bootstrap4 %}
+
+{% block page_header %}
+  {# includes the book id in the URL, so the view can attach the note to the right book #}
+  <h2><a href="{% url 'MainApp:book' book.id %}">{{ book }}</a></h2>
+  <p>Add a new note:</p>
+{% endblock page_header %}
+
+{% block content %}
+  <form action="{% url 'MainApp:new_note' book.id %}" method="post" class="form">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% buttons %}
+      <button name="submit" class="btn btn-primary">Add note</button>
+    {% endbuttons %}
+  </form>
+{% endblock content %}

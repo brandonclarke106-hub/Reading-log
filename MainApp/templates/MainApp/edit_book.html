@@ -1,0 +1,17 @@
+{% extends "MainApp/base.html" %}
+{% load bootstrap4 %}
+
+{% block page_header %}
+  <h2><a href="{% url 'MainApp:book' book.id %}">{{ book }}</a></h2>
+  <p>Edit book:</p>
+{% endblock page_header %}
+
+{% block content %}
+  <form action="{% url 'MainApp:edit_book' book.id %}" method="post" class="form">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% buttons %}
+      <button name="submit" class="btn btn-primary">Save changes</button>
+    {% endbuttons %}
+  </form>
+{% endblock content %}
